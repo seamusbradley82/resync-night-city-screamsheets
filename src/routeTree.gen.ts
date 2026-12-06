@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as FreelancersIndexRouteImport } from './routes/freelancers.index'
+import { Route as FreelancersSlugRouteImport } from './routes/freelancers.$slug'
+import { Route as ScreamsheetsSlugRouteImport } from './routes/screamsheets.$slug'
+import { Route as TagsIndexRouteImport } from './routes/tags.index'
+import { Route as TagsTagRouteImport } from './routes/tags.$tag'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreelancersIndexRoute = FreelancersIndexRouteImport.update({
+  id: '/freelancers/',
+  path: '/freelancers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreelancersSlugRoute = FreelancersSlugRouteImport.update({
+  id: '/freelancers/$slug',
+  path: '/freelancers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreamsheetsSlugRoute = ScreamsheetsSlugRouteImport.update({
+  id: '/screamsheets/$slug',
+  path: '/screamsheets/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagsIndexRoute = TagsIndexRouteImport.update({
+  id: '/tags/',
+  path: '/tags/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagsTagRoute = TagsTagRouteImport.update({
+  id: '/tags/$tag',
+  path: '/tags/$tag',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/freelancers/$slug': typeof FreelancersSlugRoute
+  '/screamsheets/$slug': typeof ScreamsheetsSlugRoute
+  '/tags/$tag': typeof TagsTagRoute
+  '/freelancers/': typeof FreelancersIndexRoute
+  '/tags/': typeof TagsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/freelancers/$slug': typeof FreelancersSlugRoute
+  '/screamsheets/$slug': typeof ScreamsheetsSlugRoute
+  '/tags/$tag': typeof TagsTagRoute
+  '/freelancers': typeof FreelancersIndexRoute
+  '/tags': typeof TagsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/freelancers/$slug': typeof FreelancersSlugRoute
+  '/screamsheets/$slug': typeof ScreamsheetsSlugRoute
+  '/tags/$tag': typeof TagsTagRoute
+  '/freelancers/': typeof FreelancersIndexRoute
+  '/tags/': typeof TagsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/freelancers/$slug'
+    | '/screamsheets/$slug'
+    | '/tags/$tag'
+    | '/freelancers/'
+    | '/tags/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/freelancers/$slug'
+    | '/screamsheets/$slug'
+    | '/tags/$tag'
+    | '/freelancers'
+    | '/tags'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/freelancers/$slug'
+    | '/screamsheets/$slug'
+    | '/tags/$tag'
+    | '/freelancers/'
+    | '/tags/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ArchiveRoute: typeof ArchiveRoute
+  FreelancersSlugRoute: typeof FreelancersSlugRoute
+  ScreamsheetsSlugRoute: typeof ScreamsheetsSlugRoute
+  TagsTagRoute: typeof TagsTagRoute
+  FreelancersIndexRoute: typeof FreelancersIndexRoute
+  TagsIndexRoute: typeof TagsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freelancers/': {
+      id: '/freelancers/'
+      path: '/freelancers'
+      fullPath: '/freelancers/'
+      preLoaderRoute: typeof FreelancersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freelancers/$slug': {
+      id: '/freelancers/$slug'
+      path: '/freelancers/$slug'
+      fullPath: '/freelancers/$slug'
+      preLoaderRoute: typeof FreelancersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screamsheets/$slug': {
+      id: '/screamsheets/$slug'
+      path: '/screamsheets/$slug'
+      fullPath: '/screamsheets/$slug'
+      preLoaderRoute: typeof ScreamsheetsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tags/': {
+      id: '/tags/'
+      path: '/tags'
+      fullPath: '/tags/'
+      preLoaderRoute: typeof TagsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tags/$tag': {
+      id: '/tags/$tag'
+      path: '/tags/$tag'
+      fullPath: '/tags/$tag'
+      preLoaderRoute: typeof TagsTagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ArchiveRoute: ArchiveRoute,
+  FreelancersSlugRoute: FreelancersSlugRoute,
+  ScreamsheetsSlugRoute: ScreamsheetsSlugRoute,
+  TagsTagRoute: TagsTagRoute,
+  FreelancersIndexRoute: FreelancersIndexRoute,
+  TagsIndexRoute: TagsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

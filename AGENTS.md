@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site must stay fully static (GitHub Pages / Vercel): every route is prerendered from `vite.config.ts` `pages`, built from `content/`; no server functions, no runtime data. Why: user hosts on GitHub Pages.
+- Content lives as Markdown in `content/` and is loaded by `src/lib/content.ts` via `import.meta.glob`; adding a file must never need code changes. Why: user writes posts/characters in Markdown, separate from the look.
+- Site images live in `public/` and are referenced through `assetUrl()` (respects `BASE_PATH`), not Lovable CDN assets. Why: the CDN path only works on Lovable hosting.
+- Router uses `basepath: BASE_URL` and `trailingSlash: "preserve"`. Why: GitHub Pages project subpaths and folder-style URLs; "never" caused prerender redirect loops.
+- All colours/fonts/textures are tokens in `src/styles.css`. Why: the look must be swappable without touching content.

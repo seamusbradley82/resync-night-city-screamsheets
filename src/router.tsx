@@ -8,6 +8,9 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
+    basepath: import.meta.env.BASE_URL,
+    // GitHub Pages serves folders as /page/; keep either form instead of redirecting.
+    trailingSlash: "preserve",
     context: { queryClient },
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.

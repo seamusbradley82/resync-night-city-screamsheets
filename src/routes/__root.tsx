@@ -12,25 +12,22 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteShell } from "../components/site/SiteShell";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
+    <div className="max-w-xl">
+      <p className="text-[12px] text-amber">ERR 404 // SIGNAL LOST</p>
+      <h1 className="mt-4 font-crt text-[56px] leading-none text-phos">NOTHING ON THIS FREQUENCY</h1>
+      <p className="mt-4 text-[14px] text-dim">
+        Either the corps scrubbed it, or it never existed. Wouldn't be the first time.
+      </p>
+      <Link
+        to="/"
+        className="mt-8 inline-block border border-phos px-4 py-2 text-[13px] uppercase tracking-widest text-phos hover:bg-phos hover:text-ink"
+      >
+        Back to the feed &gt;
+      </Link>
     </div>
   );
 }
@@ -43,30 +40,29 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div>
+      <div className="max-w-xl">
+        <p className="text-[12px] text-amber">ERR // FEED JAMMED</p>
+        <h1 className="mt-4 font-crt text-[48px] leading-none text-phos">This page didn't load</h1>
+        <p className="mt-3 text-[14px] text-dim">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap gap-2">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="bg-amber px-4 py-2 text-[12px] font-bold uppercase tracking-widest text-ink"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          <Link
+            to="/"
+            className="border border-phos px-4 py-2 text-[12px] uppercase tracking-widest text-phos hover:bg-phos hover:text-ink"
           >
             Go home
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -81,21 +77,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "RESYNC [@_@]" },
+      { name: "description", content: "Corp narrative: desynced. Truth: resynced. Screamsheets and freelancers from @_Sync." },
+      { name: "author", content: "@_Sync" },
+      { property: "og:title", content: "RESYNC [@_@]" },
+      { property: "og:description", content: "Corp narrative: desynced. Truth: resynced." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -111,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <SiteShell>{children}</SiteShell>
         <Scripts />
       </body>
     </html>
