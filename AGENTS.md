@@ -35,3 +35,4 @@ use the editor.
 - Site images live in `public/` and are referenced through `assetUrl()` (respects `BASE_PATH`), not Lovable CDN assets. Why: the CDN path only works on Lovable hosting.
 - Router uses `basepath: BASE_URL` and `trailingSlash: "preserve"`. Why: GitHub Pages project subpaths and folder-style URLs; "never" caused prerender redirect loops.
 - All colours/fonts/textures are tokens in `src/styles.css`. Why: the look must be swappable without touching content.
+- Build output folders are pinned in `vite.config.ts` (`nitro.output`), and the static site is `dist/client`. Why: outside Lovable the default is `.output/`, which broke the GitHub Pages workflow.

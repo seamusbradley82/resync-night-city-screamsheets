@@ -42,6 +42,11 @@ const pages = [
 
 export default defineConfig({
   vite: { base },
+  // Pin the output folders: outside Lovable (GitHub Actions, Vercel) the default is .output/,
+  // and the deploy workflow and README publish dist/client.
+  nitro: {
+    output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
